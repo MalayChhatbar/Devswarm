@@ -108,3 +108,16 @@ async def run_plan(path: Path, repo_root: Path, simulate: bool = False) -> tuple
     results = await asyncio.gather(*runs)
     return plan, results
 
+
+def clean_swarm(path: Path, repo_root: Path) -> None:
+    plan = load_plan(path)
+    for task in plan.tasks:
+        target = (repo_root / task.worktree).resolve()
+        if target.exists():
+            print(f"Removing worktree: {target}")
+            subprocess.run(["git", "worktree", "remove", "--force", str(target)], cwd=repo_root, capture_output=True)
+        
+        # Optionally remove the branch
+        print(f"Removing branch: {task.branch}")
+        subprocess.run(["git", "branch", "-D", task.branch], cwd=repo_root, capture_output=True)
+

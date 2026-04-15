@@ -10,7 +10,7 @@ import yaml
 from rich import print
 
 from devswarm_hackathon.brief import extract_brief
-from devswarm_hackathon.orchestrator import run_plan
+from devswarm_hackathon.orchestrator import run_plan, clean_swarm
 from devswarm_hackathon.reporting import render_execution_report, write_report
 
 app = typer.Typer(help="DevSwarm hackathon helper CLI.")
@@ -79,6 +79,15 @@ def run_swarm_cmd(
     print(f"[green]Execution complete. Report:[/green] {report_path}")
 
 
+@app.command("clean-swarm")
+def clean_swarm_cmd(
+    plan: Annotated[Path, typer.Option("--plan", "-p")] = Path("swarm_plan.yaml"),
+) -> None:
+    repo_root = Path.cwd()
+    clean_swarm(plan, repo_root)
+    print(f"[yellow]Cleanup complete for plan:[/yellow] {plan}")
+
+
 @app.command("demo-script")
 def demo_script_cmd(
     output: Annotated[Path, typer.Option("--output", "-o")] = Path("artifacts/demo_script.md"),
@@ -105,4 +114,3 @@ def demo_script_cmd(
 
 def main() -> None:
     app()
-
