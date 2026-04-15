@@ -40,6 +40,8 @@ OpenCode supports specialized agents (primary and subagents), which encourages r
 
 Codex-oriented CLI workflows are strongest when used as repeatable command steps inside branch-isolated worktrees with deterministic prompts and logs.
 
+OpenAI’s Codex CLI and Codex app explicitly emphasize multi-agent parallel work, which reinforces this challenge strategy.
+
 ## 4. Recommended Submission Strategy
 
 1. Use at least 3 streams with clear ownership:
@@ -56,3 +58,7 @@ Codex-oriented CLI workflows are strongest when used as repeatable command steps
 - DevSwarm blog launch post: https://devswarm.ai/blog/devswarm-ai-coding-platform-launches-beta
 - Anthropic Claude Code best practices: https://www.anthropic.com/engineering/claude-code-best-practices
 - OpenCode agent docs: https://opencode.ai/docs/agents/
+- OpenAI Codex CLI (Help Center): https://help.openai.com/en/articles/11096431-openai-codex-ci-getting-started
+- OpenAI Codex CLI repo: https://github.com/openai/codex
+- OpenAI Codex product page: https://openai.com/codex/
+- OpenAI Codex app announcement: https://openai.com/index/introducing-the-codex-app/
