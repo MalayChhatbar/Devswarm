@@ -1,0 +1,20 @@
+project_name: Orchestrate the Swarm Submission
+tasks:
+  - id: backend-api
+    goal: Implement API endpoints and tests.
+    branch: swarm/backend-api
+    worktree: .worktrees/backend-api
+    command: claude -p "Implement API endpoints and tests."
+    env: {}
+  - id: frontend-ui
+    goal: Build UI and integration hooks.
+    branch: swarm/frontend-ui
+    worktree: .worktrees/frontend-ui
+    command: opencode run "Build UI and integration hooks."
+    env: {}
+  - id: docs-demo
+    goal: Prepare docs, architecture notes, and demo script.
+    branch: swarm/docs-demo
+    worktree: .worktrees/docs-demo
+    command: codex exec "Prepare docs and demo script."
+    env: {}

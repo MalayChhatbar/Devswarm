@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from devswarm-hackathon!")
+from devswarm_hackathon.cli import main
+
+__all__ = ["main"]
