@@ -1,20 +1,23 @@
-project_name: Orchestrate the Swarm Submission
+project_name: Weather Dashboard HiVE Demo
 tasks:
-  - id: backend-api
-    goal: Implement API endpoints and tests.
-    branch: swarm/backend-api
-    worktree: .worktrees/backend-api
-    command: claude -p "Implement API endpoints and tests."
-    env: {}
-  - id: frontend-ui
-    goal: Build UI and integration hooks.
-    branch: swarm/frontend-ui
-    worktree: .worktrees/frontend-ui
-    command: opencode run "Build UI and integration hooks."
-    env: {}
-  - id: docs-demo
-    goal: Prepare docs, architecture notes, and demo script.
-    branch: swarm/docs-demo
-    worktree: .worktrees/docs-demo
-    command: codex exec "Prepare docs and demo script."
-    env: {}
+- id: backend-fastapi
+  goal: Implement Python FastAPI service with mock weather data.
+  branch: swarm/backend
+  worktree: .worktrees/backend
+  command: claude -p "Implement FastAPI endpoints with Pydantic models for current
+    weather data."
+  env: {}
+- id: frontend-react
+  goal: Build React dashboard with Tailwind and chart visualization.
+  branch: swarm/frontend
+  worktree: .worktrees/frontend
+  command: q run "Create a responsive React dashboard component to display weather
+    stats."
+  env: {}
+- id: infra-cicd
+  goal: Prepare GitHub Actions CI and Docker deployment configs.
+  branch: swarm/infra
+  worktree: .worktrees/infra
+  command: codex exec "Generate Dockerfile and .github/workflows/main.yml for a Python/React
+    app."
+  env: {}

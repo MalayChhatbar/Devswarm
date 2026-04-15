@@ -114,10 +114,36 @@ def clean_swarm(path: Path, repo_root: Path) -> None:
     for task in plan.tasks:
         target = (repo_root / task.worktree).resolve()
         if target.exists():
-            print(f"Removing worktree: {target}")
             subprocess.run(["git", "worktree", "remove", "--force", str(target)], cwd=repo_root, capture_output=True)
         
         # Optionally remove the branch
-        print(f"Removing branch: {task.branch}")
         subprocess.run(["git", "branch", "-D", task.branch], cwd=repo_root, capture_output=True)
+
+
+def merge_swarm(path: Path, repo_root: Path) -> list[str]:
+    """Merges all task branches into the current branch."""
+    plan = load_plan(path)
+    merge_logs = []
+    for task in plan.tasks:
+        # Check if branch exists
+        check_branch = subprocess.run(["git", "rev-parse", "--verify", task.branch], cwd=repo_root, capture_output=True)
+        if check_branch.returncode != 0:
+            merge_logs.append(f"Skipping {task.id}: Branch {task.branch} does not exist.")
+            continue
+
+        print(f"Merging {task.branch}...")
+        res = subprocess.run(
+            ["git", "merge", task.branch, "--no-edit", "-m", f"Merge swarm stream: {task.id}"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+        )
+        if res.returncode == 0:
+            merge_logs.append(f"Successfully merged {task.id} (`{task.branch}`).")
+        else:
+            merge_logs.append(f"Conflict in {task.id}: {res.stderr.strip()}")
+            # Abort merge if it failed to keep repo clean
+            subprocess.run(["git", "merge", "--abort"], cwd=repo_root)
+    
+    return merge_logs
 

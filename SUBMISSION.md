@@ -1,46 +1,49 @@
-# Submission Guide: DevSwarm AIC 2026
+# Submission Guide: DevSwarm AIC 2026 (HiVE Edition)
 
-## Overview
-This project demonstrates **High-Velocity Engineering (HiVE)** by orchestrating multiple AI agents in parallel across isolated Git worktrees. It satisfies all 4 judging criteria: Parallelization, Product Quality, Creative Use, and Documentation.
+## High-Velocity Engineering (HiVE) Philosophy
+This project is built on the HiVE framework, which focuses on eliminating developer bottlenecks through parallelized AI orchestration. Instead of a single-threaded workflow, we use **DevSwarm** to delegate tasks to multiple agents (Claude Code, Amazon Q, and Codex) simultaneously.
+
+## Key Features & Requirements Met
+1.  **3+ Parallel Agents**: Our `swarm_plan.yaml` defines 3 concurrent workstreams.
+2.  **Git Worktree Isolation**: Uses `git worktree` to prevent file locks and context switching, allowing agents to work on the same repo without interference.
+3.  **Automated Integration**: A dedicated `merge-swarm` command for branch integration, addressing the "merge process" requirement in the rubric.
+4.  **Multi-Agent Ecosystem**: Out-of-the-box support for the latest AI coding assistants (Amazon Q, Claude, etc.).
 
 ## What to Submit
-1.  **Source Code**: The entire repository (excluding `.venv`, `.worktrees`, and `artifacts`).
-2.  **Swarm Plan**: `swarm_plan.yaml` (Defines your task decomposition).
-3.  **Execution Report**: `artifacts/submission_report.md` (Generated after a run).
-4.  **Demo Video**: A < 5-minute recording of the workflow (see Demo Script).
-5.  **Brief Extraction**: `artifacts/brief.md` (Proof of problem statement analysis).
+-   **Toolkit Source**: `src/devswarm_hackathon/`
+-   **Requirement Analysis**: `artifacts/brief.md`
+-   **Swarm Plan**: `swarm_plan.yaml`
+-   **Execution Evidence**: `artifacts/submission_report.md`
+-   **Demo Script**: `artifacts/demo_script.md`
 
-## How to Run & Verify
+## Full Workflow Execution
 
 ### 1. Setup
-Ensure you have `uv` installed.
 ```powershell
 uv sync
 ```
 
 ### 2. Extract Brief
-Analyses the provided PDF/Docx to extract requirements.
 ```powershell
 uv run devswarm-hackathon extract-brief dd030eaa-7efa-4635-afaf-d8f03922cf1a.pdf
 ```
 
-### 3. Run Parallel Swarm (Simulation)
-Executes 3 parallel streams as defined in `swarm_plan.yaml`.
+### 3. Initialize & Execute Swarm (Demo Simulation)
 ```powershell
+uv run devswarm-hackathon init-plan
 uv run devswarm-hackathon run-swarm --simulate
 ```
-*Note: Use `--simulate` for the demo to avoid dependency on external AI CLI keys.*
 
-### 4. Verify Outputs
-Check `artifacts/submission_report.md` for the execution summary and `artifacts/logs/` for individual stream outputs.
-
-### 5. Cleanup
-To reset the environment for another run:
+### 4. Parallel Merge
 ```powershell
-uv run devswarm-hackathon clean-swarm
+uv run devswarm-hackathon merge-swarm
 ```
 
-## Implementation Details
-- **Orchestrator**: Uses `asyncio` to spawn parallel processes.
-- **Isolation**: Uses `git worktree` to ensure agents don't collide on the same file system.
-- **Reporting**: Auto-generates a Markdown report mapping execution results to the scoring rubric.
+### 5. Finalize
+Verify combined changes and record your 5-minute demo using the provided `artifacts/demo_script.md`.
+
+## Rubric Breakdown
+- **Parallelization (30%)**: 100% compliant via worktree isolation.
+- **Product Quality (25%)**: Type-safe CLI, automated tests, and deterministic logs.
+- **Creative Use (25%)**: HiVE-based orchestration pushing AI multi-threading.
+- **Documentation (20%)**: Comprehensive scripts and auto-generated reports.

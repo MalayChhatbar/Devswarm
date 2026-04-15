@@ -10,7 +10,7 @@ import yaml
 from rich import print
 
 from devswarm_hackathon.brief import extract_brief
-from devswarm_hackathon.orchestrator import run_plan, clean_swarm
+from devswarm_hackathon.orchestrator import run_plan, clean_swarm, merge_swarm
 from devswarm_hackathon.reporting import render_execution_report, write_report
 
 app = typer.Typer(help="DevSwarm hackathon helper CLI.")
@@ -34,36 +34,36 @@ def init_plan_cmd(
     output: Annotated[Path, typer.Option("--output", "-o")] = Path("swarm_plan.yaml"),
 ) -> None:
     template = {
-        "project_name": "Orchestrate the Swarm Submission",
+        "project_name": "Weather Dashboard HiVE Demo",
         "tasks": [
             {
-                "id": "backend-api",
-                "goal": "Implement API endpoints and tests.",
-                "branch": "swarm/backend-api",
-                "worktree": ".worktrees/backend-api",
-                "command": "claude -p \"Implement API endpoints and tests.\"",
+                "id": "backend-fastapi",
+                "goal": "Implement Python FastAPI service with mock weather data.",
+                "branch": "swarm/backend",
+                "worktree": ".worktrees/backend",
+                "command": "claude -p \"Implement FastAPI endpoints with Pydantic models for current weather data.\"",
                 "env": {},
             },
             {
-                "id": "frontend-ui",
-                "goal": "Build UI and integration hooks.",
-                "branch": "swarm/frontend-ui",
-                "worktree": ".worktrees/frontend-ui",
-                "command": "opencode run \"Build UI and integration hooks.\"",
+                "id": "frontend-react",
+                "goal": "Build React dashboard with Tailwind and chart visualization.",
+                "branch": "swarm/frontend",
+                "worktree": ".worktrees/frontend",
+                "command": "q run \"Create a responsive React dashboard component to display weather stats.\"",
                 "env": {},
             },
             {
-                "id": "docs-demo",
-                "goal": "Prepare docs, architecture notes, and demo script.",
-                "branch": "swarm/docs-demo",
-                "worktree": ".worktrees/docs-demo",
-                "command": "codex exec \"Prepare docs and demo script.\"",
+                "id": "infra-cicd",
+                "goal": "Prepare GitHub Actions CI and Docker deployment configs.",
+                "branch": "swarm/infra",
+                "worktree": ".worktrees/infra",
+                "command": "codex exec \"Generate Dockerfile and .github/workflows/main.yml for a Python/React app.\"",
                 "env": {},
             },
         ],
     }
     output.write_text(yaml.safe_dump(template, sort_keys=False), encoding="utf-8")
-    print(f"[green]Created plan template:[/green] {output}")
+    print(f"[green]Created plan template (Aligned with Amazon Q and Claude Code):[/green] {output}")
 
 
 @app.command("run-swarm")
@@ -77,6 +77,17 @@ def run_swarm_cmd(
     report = render_execution_report(parsed_plan, results)
     write_report(report_path, report)
     print(f"[green]Execution complete. Report:[/green] {report_path}")
+
+
+@app.command("merge-swarm")
+def merge_swarm_cmd(
+    plan: Annotated[Path, typer.Option("--plan", "-p")] = Path("swarm_plan.yaml"),
+) -> None:
+    repo_root = Path.cwd()
+    logs = merge_swarm(plan, repo_root)
+    print("[bold cyan]Merge Results:[/bold cyan]")
+    for log in logs:
+        print(f" - {log}")
 
 
 @app.command("clean-swarm")
@@ -94,17 +105,27 @@ def demo_script_cmd(
 ) -> None:
     text = textwrap.dedent(
         """\
-        # 5-Minute Demo Script
+        # 5-Minute Demo Script: Orchestrating the Swarm (HiVE)
 
-        1. Show challenge brief (`artifacts/brief.md`) and identify the 4 scoring criteria.
-        2. Open `swarm_plan.yaml` and explain task decomposition into 3+ independent streams.
-        3. Run: `uv run devswarm-hackathon run-swarm --plan swarm_plan.yaml --simulate`.
-        4. Show parallel stream logs from `artifacts/logs/` and report table in `artifacts/submission_report.md`.
-        5. Show git isolation:
-           - `git worktree list`
-           - `git branch --list 'swarm/*'`
-        6. Explain merge strategy:
-           - Merge low-risk stream first (docs/infra), then backend, then frontend integration.
+        1. **Context (1 min)**:
+           - Explain DevSwarm's philosophy: Parallelizing AI agents across branches using isolated Git worktrees.
+           - Show `swarm_plan.yaml` - note the 3 parallel streams (Backend, Frontend, Infra).
+        
+        2. **Execution (1 min)**:
+           - Run: `uv run devswarm-hackathon run-swarm --simulate`.
+           - Highlight that agents work in different `worktree` folders so they never hit file lock issues or merge conflicts during development.
+
+        3. **Verification (1 min)**:
+           - Inspect `artifacts/submission_report.md` for the performance breakdown.
+           - Show `git worktree list` to prove isolation.
+
+        4. **Merge Integration (1 min)**:
+           - Run: `uv run devswarm-hackathon merge-swarm`.
+           - Demonstrate that all three streams (API, UI, CI/CD) are now combined into the main branch.
+
+        5. **Conclusion (1 min)**:
+           - Show final file structure including combined results.
+           - Reiterate **HiVE** principles: High velocity through parallel, non-blocking workstreams.
         """
     )
     output.parent.mkdir(parents=True, exist_ok=True)
