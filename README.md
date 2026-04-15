@@ -1,38 +1,50 @@
-# DevSwarm Hackathon: AIC 2026 Submission Kit
+# DevSwarm HiVE Orchestrator (AIC 2026 Submission)
 
-A production-ready Python (`uv`) toolkit for orchestrating parallel AI-agent developer workflows. Built to satisfy the **DevSwarm AIC 2026** problem statement.
+A production-grade Python (`uv`) toolkit designed to orchestrate parallel AI-agent developer workflows. This project implements the **High-Velocity Engineering (HiVE)** philosophy by enabling multiple AI agents to work concurrently across isolated Git worktrees.
 
-## Features
+## 🚀 Key Features
 
-- **Parallel Orchestration**: Run 3+ agents concurrently using `asyncio`.
-- **Git Worktree Isolation**: Absolute stream isolation using `git worktree` and branch management.
-- **Requirement Analysis**: Automated extraction of hackathon briefs from PDF/Docx.
-- **Rubric-Aligned Reporting**: Execution reports that map results directly to judging criteria.
-- **Simulation Mode**: Safe demo execution without requiring paid AI API tokens.
+- **HiVE Parallelization**: Executes 3+ AI agents (Claude Code, Amazon Q, Codex) simultaneously using `asyncio`.
+- **Git Worktree Isolation**: Uses `git worktree` and branch management to ensure zero file locks or merge conflicts during parallel development.
+- **Automated Requirement Analysis**: Programmatic extraction of hackathon briefs from PDF/Docx source files.
+- **Merge Orchestration**: Automated integration of parallel feature branches into the main codebase.
+- **Rubric-Aligned Reporting**: Generates Markdown reports mapping execution results directly to the AIC 2026 judging criteria.
 
-## Quick Start
+## 🛠️ Technology Stack
+
+- **Language**: Python 3.11+ (Type-safe)
+- **Dependency Management**: [uv](https://docs.astral.sh/uv/)
+- **Core Libraries**: `typer` (CLI), `pypdf` (Parsing), `asyncio` (Parallelism), `rich` (UI/Logging).
+
+## 📂 Project Structure
+
+```text
+D:\Devswarm\
+├── src/devswarm_hackathon/  # Core Orchestrator & CLI Logic
+├── tests/                   # Automated Pytest Suite
+├── artifacts/               # Generated Submission Assets (Brief, Report, Logs)
+├── swarm_plan.yaml          # Parallel Task Decomposition (HiVE Plan)
+├── SUBMISSION.md            # HiVE Strategy & Rubric Alignment Guide
+└── TEAM_DETAILS.json        # Official Team Information
+```
+
+## 🏃 Quick Start
 
 ### 1. Installation
-Ensure [uv](https://docs.astral.sh/uv/) is installed on your system.
 ```powershell
 uv sync
 ```
 
 ### 2. Workflow Commands
-- **Extract Brief**: `uv run devswarm-hackathon extract-brief dd030eaa-7efa-4635-afaf-d8f03922cf1a.pdf`
+- **Analyze Brief**: `uv run devswarm-hackathon extract-brief dd030eaa-7efa-4635-afaf-d8f03922cf1a.pdf`
 - **Initialize Plan**: `uv run devswarm-hackathon init-plan`
-- **Run Swarm**: `uv run devswarm-hackathon run-swarm --simulate`
-- **Cleanup Swarm**: `uv run devswarm-hackathon clean-swarm`
+- **Execute Swarm**: `uv run devswarm-hackathon run-swarm --simulate`
+- **Merge Streams**: `uv run devswarm-hackathon merge-swarm`
 - **Generate Demo Script**: `uv run devswarm-hackathon demo-script`
+- **Clean Environment**: `uv run devswarm-hackathon clean-swarm`
 
-## Project Structure
-- `src/devswarm_hackathon/`: Core logic (orchestrator, brief analysis, reporting).
-- `tests/`: Pytest suite for core functionality.
-- `swarm_plan.yaml`: Configuration for parallel workstreams.
-- `SUBMISSION.md`: Full guide for final hackathon submission.
-
-## Judging Criteria Support
-- **Parallelization (30%)**: Verified concurrent execution of isolated streams.
-- **Product Quality (25%)**: Clean, typed Python code with full test coverage.
-- **Creative Use (25%)**: Flexible command templates compatible with various AI CLIs.
+## ⚖️ Rubric Alignment
+- **Parallelization (30%)**: Verified concurrent execution of isolated workstreams.
+- **Product Quality (25%)**: Clean, typed, and tested Python implementation.
+- **Creative Use (25%)**: HiVE-based orchestration pushing the boundaries of AI multi-threading.
 - **Documentation (20%)**: Automated reporting and script-driven demo workflow.
